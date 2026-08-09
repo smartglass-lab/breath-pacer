@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="呼吸パターン(4-7-8呼吸法/ボックス呼吸/コヒーレント呼吸)を選んで、円のアニメーションとチャイム音で呼吸のペースを導くガイド付き呼吸法WebApp。">
+  <meta name="mrbd-web-app-capable" content="yes">
+  <title>ブレスペーサー</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ TITLE SCREEN ============ -->
+    <div id="title" class="screen">
+      <header class="header">
+        <h1>ブレスペーサー</h1>
+        <div class="header-sub">BREATH PACER</div>
+      </header>
+
+      <p class="title-desc">円の動きに合わせて呼吸するだけ。呼吸法と時間を選んではじめよう。</p>
+
+      <div class="option-group">
+        <div class="option-label">呼吸法</div>
+        <div class="option-row" id="pattern-row">
+          <button class="option-btn focusable" data-action="select-pattern" data-value="478" tabindex="0">
+            <span class="option-btn-title">4-7-8</span>
+            <span class="option-btn-sub">呼吸法</span>
+          </button>
+          <button class="option-btn focusable" data-action="select-pattern" data-value="box" tabindex="0">
+            <span class="option-btn-title">4-4-4-4</span>
+            <span class="option-btn-sub">ボックス</span>
+          </button>
+          <button class="option-btn focusable" data-action="select-pattern" data-value="coherent" tabindex="0">
+            <span class="option-btn-title">5-5</span>
+            <span class="option-btn-sub">コヒーレント</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <div class="option-label">じかん</div>
+        <div class="option-row" id="duration-row">
+          <button class="option-btn focusable" data-action="select-duration" data-value="3" tabindex="0">
+            <span class="option-btn-title">3</span>
+            <span class="option-btn-sub">分</span>
+          </button>
+          <button class="option-btn focusable" data-action="select-duration" data-value="5" tabindex="0">
+            <span class="option-btn-title">5</span>
+            <span class="option-btn-sub">分</span>
+          </button>
+          <button class="option-btn focusable" data-action="select-duration" data-value="10" tabindex="0">
+            <span class="option-btn-title">10</span>
+            <span class="option-btn-sub">分</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="title-footer">
+        <button class="mute-btn focusable" id="mute-btn" data-action="toggle-mute" tabindex="0">&#128266; 音: ON</button>
+        <button class="start-btn focusable" data-action="start-session" tabindex="0">はじめる</button>
+      </div>
+    </div>
+
+    <!-- ============ SESSION SCREEN ============ -->
+    <div id="session" class="screen hidden">
+      <div class="session-meta">
+        <span id="cycle-index">1</span><span class="session-meta-sep">/</span><span id="cycle-total">6</span>
+        <span class="session-meta-label">サイクル</span>
+      </div>
+
+      <div class="circle-zone">
+        <div class="breath-circle" id="breath-circle">
+          <div class="breath-phase" id="breath-phase">すって</div>
+          <div class="breath-countdown" id="breath-countdown">4</div>
+        </div>
+      </div>
+
+      <button class="quit-btn focusable" data-action="quit-session" tabindex="0">&#9632; やめてもどる</button>
+    </div>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <div id="result" class="screen hidden">
+      <header class="header">
+        <h1>おつかれさまでした</h1>
+      </header>
+
+      <div class="result-summary">
+        <div class="result-stat">
+          <div class="result-stat-label">呼吸回数</div>
+          <div class="result-stat-value" id="result-breaths">--</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-label">経過時間</div>
+          <div class="result-stat-value" id="result-elapsed">--</div>
+        </div>
+      </div>
+
+      <p class="result-note">呼吸をととのえられましたか？</p>
+
+      <div class="result-actions">
+        <button class="finish-btn primary focusable" data-action="restart-session" tabindex="0">もう一度</button>
+        <button class="finish-btn focusable" data-action="back-to-title" tabindex="0">&#8592; もどる</button>
+      </div>
+    </div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
